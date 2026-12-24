@@ -14,7 +14,7 @@ const copy = {
     city: 'Душанбе, ТЦ City Mall', title: 'Косметика', second: 'и парфюмерия',
     lead: 'Оригинальная косметика и ароматы от более чем 40 мировых брендов в Душанбе.',
     order: 'Заказать в WhatsApp', ask:'Здравствуйте! Хочу сделать заказ в Belfection.',
-    categories:['Уход за кожей','Макияж','Парфюмерия'],
+    categories:['Уход за кожей','Макияж','Подарочные наборы','Парфюмерия'],
     request:'Здравствуйте! Что есть в наличии в категории «',
     choose:'Выберите категорию, чтобы узнать о наличии в WhatsApp.',
     about:'В Belfection можно найти любимый аромат, подобрать оттенок помады или собрать набор для ежедневного ухода. Приходите в City Mall или напишите нам, что ищете.',
@@ -26,7 +26,7 @@ const copy = {
     city:'Душанбе, МС City Mall',title:'Косметика',second:'ва атриёт',
     lead:'Косметика ва атриёти аслӣ аз беш аз 40 бренди ҷаҳонӣ дар Душанбе.',
     order:'Фармоиш дар WhatsApp',ask:'Салом! Мехоҳам аз Belfection фармоиш диҳам.',
-    categories:['Нигоҳубини пӯст','Ороиши рӯй','Атриёт'],
+    categories:['Нигоҳубини пӯст','Ороиши рӯй','Маҷмӯаҳои туҳфавӣ','Атриёт'],
     request:'Салом! Кадом маҳсулот дастрас аст дар бахши «',
     choose:'Барои фаҳмидани он ки кадом маҳсулот дастрас аст, бахшро интихоб карда, дар WhatsApp нависед.',
     about:'Дар Belfection шумо метавонед атри дӯстдоштаатонро пайдо кунед, ранги лабсурхро интихоб кунед ё барои нигоҳубини ҳаррӯза маҷмӯа гиред. Ба City Mall биёед ё ба мо нависед, ки чӣ меҷӯед.',
@@ -66,6 +66,7 @@ function App(){
     </header>
     <main id="top" onClick={()=>setOpen(false)}>
       <section className="hero">
+        <div className="photos" aria-hidden="true"><div className="store"/><div className="shop"/></div>
         <div className="eyebrow">{t.city}</div>
         <h1>{t.title}<br/><i>{t.second}</i></h1>
         <p>{t.lead}</p>
@@ -75,11 +76,12 @@ function App(){
         <h2>{t.nav[0]}</h2>
         <p>{t.choose}</p>
         <div className="grid md:grid-cols-3 gap-7 mt-9">
-          {t.categories.map((name,i)=><a key={name} href={wa(t.request+name+'»?')}>
-            <div className="overflow-hidden"><div className="picture" style={{backgroundPosition:i*50+'% center'}}/></div>
+          {t.categories.slice(0,3).map((name,i)=><a key={name} href={wa(t.request+name+'»?')}>
+            <div className="overflow-hidden"><div className={["picture skin","picture makeup","picture gift"][i]}/></div>
             <h3 className="flex justify-between items-center mt-3">{name}<Icon/></h3>
           </a>)}
         </div>
+        <a className="inline-flex gap-3 items-center mt-8 underline underline-offset-4" href={wa(t.request+t.categories[3]+'»?')}><Icon type="wa"/>{t.categories[3]}<Icon/></a>
       </section>
       <section id="about" className="grid md:grid-cols-2 gap-5">
         <div><div className="eyebrow">{t.nav[1]}</div><h2>Belfection</h2></div>

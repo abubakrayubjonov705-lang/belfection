@@ -8,7 +8,10 @@ nav a:hover,button:hover,h3:hover{color:#915630}
 button{cursor:pointer;padding-block:10px}
 button[aria-pressed=false]{color:#816e64}
 button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
-.hero{background:linear-gradient(90deg,#f9e8d3 23%,transparent 57%),url('/hero.jpg') right center/76% 100% no-repeat,#f9e8d3;min-height:50.67vw;display:flex;flex-direction:column;justify-content:center;padding-block:4vw}
+.hero{position:relative;background:#f9ebdf;min-height:46vw;display:flex;flex-direction:column;justify-content:center;padding-block:4vw}
+.photos{position:absolute;inset:0 0 0 52%;overflow:hidden}
+.store{position:absolute;inset:0 0 0 24%;background:url('/store.jpg') center/cover}
+.shop{position:absolute;left:0;bottom:9%;width:46%;aspect-ratio:4/5;background:url('/shop.jpg') center 6%/cover;border:7px solid #fffaf5;box-shadow:0 12px 35px #41251133}
 .eyebrow{text-transform:uppercase;font-size:clamp(11px,.88vw,16px);letter-spacing:.18em;color:#764828;font-weight:650;display:flex;align-items:center;gap:15px}
 .eyebrow:before{content:'';width:38px;border-top:1px solid}
 h1,h2,h3,.phone{font:500 6.65vw/.98 var(--serif);letter-spacing:-.04em}
@@ -25,7 +28,10 @@ h2,.phone{font-size:clamp(44px,4.4vw,90px);margin-bottom:18px}
 .phone{font-size:clamp(34px,3.5vw,72px)}
 h3{font-size:clamp(27px,2.5vw,48px)}
 #collection{text-align:center}
-.picture{aspect-ratio:1;background:url('/beauty.jpg') no-repeat;background-size:300% 100%;transition:transform .6s}
+.picture{aspect-ratio:2.65;background-size:cover;transition:transform .6s}
+.skin{background-image:url('/skin.jpg');background-position:center 74%}
+.makeup{background-image:url('/makeup.jpg');background-position:center 52%}
+.gift{background-image:url('/gift.jpg');background-position:center 70.7%}
 a:hover .picture{transform:scale(1.045)}
 #about{background:#f6e9db}
 #about h2{margin-top:22px}
@@ -37,7 +43,9 @@ a:hover .picture{transform:scale(1.045)}
 header{height:65px;font-size:13px}
 nav{display:none}
 nav.shown{display:grid;position:absolute;inset:100% 0 auto;padding:20px var(--pad);background:#fffcf8;gap:22px}
-.hero{background:linear-gradient(#faead8 calc(100% - 88vw),transparent calc(100% - 66vw)),url('/hero.jpg') right bottom/128% auto no-repeat,#faead8;padding-block:40px 82vw}
+.hero{padding-block:40px 0}
+.photos{position:relative;inset:auto;order:1;margin:32px calc(-1 * var(--pad)) 0;height:82vw}
+.shop{border-width:4px}
 h1{font-size:12.6vw;margin:20px 0}
 .hero p{width:auto}
 .actions,.hero .actions{margin-top:22px;max-width:none;gap:8px}
