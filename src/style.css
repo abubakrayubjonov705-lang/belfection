@@ -46,7 +46,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:20px;paddi
 summary:after{content:'+'}
 details[open] summary:after{content:'−'}
 details p{margin-bottom:20px}
-a:hover .picture{transform:scale(1.045)}
+@media(hover:hover){a:hover .picture{transform:scale(1.045)}}
 #about{background:#f6e9db}
 #about h2{margin-top:22px}
 @media(max-width:1100px){
@@ -55,8 +55,9 @@ a:hover .picture{transform:scale(1.045)}
 }
 @media(max-width:767px){
 header{height:65px;font-size:13px}
-nav{display:none}
-nav.shown{display:grid;position:absolute;inset:100% 0 auto;padding:20px var(--pad);background:#fffcf8;gap:22px}
+nav{visibility:hidden;opacity:0;transform:translateY(-8px)}
+nav.shown{visibility:visible;opacity:1;transform:none}
+nav{display:grid;z-index:4;position:absolute;inset:100% 0 auto;padding:20px var(--pad);background:#fffcf8;gap:22px}
 .hero{padding-block:40px 0}
 .photos{position:relative;inset:auto;order:1;margin:32px calc(-1 * var(--pad)) 0;height:82vw}
 .shop{border-width:4px}
@@ -69,3 +70,51 @@ section[id]{padding-block:50px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 
+
+
+@keyframes rise {
+  from { opacity:0; transform:translateY(16px) }
+  to { opacity:1; transform:none }
+}
+@keyframes uncover {
+  from { opacity:.4; clip-path:inset(0 0 0 12%) }
+  to { opacity:1; clip-path:inset(0) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root { --ease:cubic-bezier(.2,.75,.25,1) }
+  .hero > :not(.photos) { animation:rise .7s var(--ease) backwards }
+  .hero h1 { animation-delay:70ms }
+  .hero p { animation-delay:140ms }
+  .hero .actions { animation-delay:210ms }
+  .photos { animation:uncover .9s var(--ease) }
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .55s,transform .65s var(--ease) }
+  .reveal.arrived,.reveal:focus-within { opacity:1; transform:none }
+  #collection .grid a:nth-child(2),#about > :last-child { transition-delay:70ms }
+  #collection .grid a:nth-child(3) { transition-delay:140ms }
+  nav { transition:visibility .24s,opacity .24s,transform .24s var(--ease) }
+  nav a,button,h3 { transition:color .25s }
+  nav a { position:relative; width:fit-content }
+  nav a::after { content:'';position:absolute;inset:auto 0 -4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease) }
+  nav a:is(:hover,:focus-visible)::after { transform:scaleX(1) }
+  .actions a { transition:transform .3s var(--ease),background-color .3s,color .3s,box-shadow .3s }
+  a svg,summary::after { transition:transform .35s var(--ease) }
+  @media (hover:hover) {
+    .actions a:hover { transform:translateY(-3px); box-shadow:0 7px 16px #57351f20 }
+    a:hover h3 svg { transform:translate(3px,-3px) }
+  }
+  .actions a:active { transform:scale(.97) }
+  details[open] summary::after { content:'+';transform:rotate(45deg) }
+  @supports selector(details::details-content) {
+    details::details-content {
+      interpolate-size:allow-keywords;
+      height:0; overflow:hidden; opacity:0;
+      transition:height .32s var(--ease),opacity .25s,content-visibility .32s allow-discrete;
+    }
+    details[open]::details-content { height:auto;opacity:1 }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .actions a,.picture { transition:none }
+  a:hover .picture { transform:none }
+}
+@media print { .reveal { opacity:1; transform:none } }

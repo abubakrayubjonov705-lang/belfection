@@ -72,6 +72,24 @@ function Icon({type}) {
 }
 function App(){
   const [lang,setLang]=useState(localStorage.getItem('lang')==='tg'?'tg':'ru')
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('arrived')
+        observer.unobserve(entry.target)
+      }
+    })
+    const blocks = document.querySelectorAll('section[id] > *, #collection .grid > a')
+    blocks.forEach(block => {
+      if (block.getBoundingClientRect().top >= window.innerHeight) {
+        block.classList.add('reveal')
+        observer.observe(block)
+      }
+    })
+    return () => observer.disconnect()
+  }, [])
   const [open,setOpen]=useState(false)
   const t=copy[lang]
   const x=info[lang]
