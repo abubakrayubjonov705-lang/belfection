@@ -8,6 +8,34 @@ import './style.css'
 const instagram = 'https://www.instagram.com/belfection.tj/'
 const map = 'https://yandex.tj/maps/org/belfection/81028192545/'
 const ids = ['collection','about','contacts']
+const info = {
+  ru: {
+    descriptions: ['Кремы, сыворотки и маски. Расскажите, какой уход вы ищете и какие текстуры вам нравятся.', 'Для губ, глаз и лица. Пришлите фото любимого оттенка или номер тона, чтобы уточнить наличие.', 'Свежие цитрусы, нежные цветы или тёплые древесные ноты? Назовите любимый аромат, и мы предложим варианты.'],
+    brands:'Бренды в Belfection', gift:'Подарок по вашему вкусу',
+    note:'Соберите бокс для подруги, мамы или для себя. Напишите, на какую сумму рассчитываете и что хочется добавить в набор — уход для волос, крем для тела или декоративную косметику.',
+    action:'Собрать подарок', message:'Здравствуйте! Хочу собрать подарочный бокс. Мой бюджет — ',
+    faq:'Вопросы о покупке',
+    items:[
+      ['Как узнать цену и наличие?', 'Нажмите на категорию выше или напишите в Instagram. Укажите бренд, название и объём. Если сохранилось фото упаковки, приложите его к сообщению.'],
+      ['Где посмотреть товары онлайн?', 'В Instagram мы показываем новинки и наборы. Часть ассортимента можно посмотреть на странице Belfection в Alif Shop.'],
+      ['Как купить в рассрочку?', 'Выберите товар и напишите нам, как вам удобнее платить — через Alif или Salom. Перед оформлением уточните доступный срок и сумму платежа.'],
+      ['Можно ли выбрать косметику в магазине?', 'Да, приходите в City Mall в 82-м микрорайоне Душанбе. Если едете за конкретным средством, заранее уточните наличие и часы работы в WhatsApp.']
+    ]
+  },
+  tg: {
+    descriptions:['Кремҳо, зардобҳо ва ниқобҳо. Нависед, ки барои пӯстатон чӣ меҷӯед ва кадом навъи маҳсулотро меписандед.', 'Барои лаб, чашм ва рӯй. Акс ё рақами ранги дӯстдоштаатонро фиристед, то дастрас будани онро санҷем.', 'Бӯи тару тозаи ситрусӣ, накҳати гул ё чӯбро меписандед? Атри дӯстдоштаатонро ном баред, то ба шумо чанд навъ пешниҳод кунем.'],
+    brands:'Брендҳо дар Belfection',gift:'Туҳфа бо завқи шумо',
+    note:'Барои дугона, модар ё худатон маҷмӯа интихоб кунед. Буҷетатонро нависед ва бигӯед, ки ба қуттӣ чӣ гузорем — маҳсулоти нигоҳубини мӯй, креми бадан ё воситаҳои ороишӣ.',
+    action:'Интихоби туҳфа',message:'Салом! Мехоҳам маҷмӯаи туҳфавӣ интихоб кунам. Буҷетам — ',
+    faq:'Саволҳо дар бораи харид',
+    items:[
+      ['Нарх ва мавҷудияти маҳсулотро чӣ гуна фаҳмам?', 'Яке аз бахшҳои болоро интихоб кунед ё дар Instagram нависед. Бренд, ном ва ҳаҷми маҳсулотро нишон диҳед. Агар акси бастаашро дошта бошед, онро низ фиристед.'],
+      ['Маҳсулотро дар интернет аз куҷо бинам?', 'Дар Instagram мо маҳсулоти нав ва маҷмӯаҳоро нишон медиҳем. Қисме аз маҳсулотро дар саҳифаи Belfection дар Alif Shop дидан мумкин аст.'],
+      ['Чӣ тавр ба муҳлат харид кунам?', 'Маҳсулотро интихоб кунед ва нависед, ки пардохт тавассути Alif ё Salom бароятон қулай аст. Пеш аз харид муҳлат ва маблағи пардохтро пурсед.'],
+      ['Дар мағоза косметика интихоб карда метавонам?', 'Бале, ба City Mall дар маҳаллаи 82-юми Душанбе биёед. Агар маҳсулоти мушаххасеро ҷустуҷӯ кунед, пешакӣ дар WhatsApp мавҷудияти он ва соатҳои кориро пурсед.']
+    ]
+  }
+}
 const copy = {
   ru: {
     nav: ['Ассортимент','О магазине','Контакты'],
@@ -46,6 +74,7 @@ function App(){
   const [lang,setLang]=useState(localStorage.getItem('lang')==='tg'?'tg':'ru')
   const [open,setOpen]=useState(false)
   const t=copy[lang]
+  const x=info[lang]
   useEffect(()=>{
     localStorage.setItem('lang',lang)
     document.documentElement.lang=lang
@@ -66,7 +95,7 @@ function App(){
     </header>
     <main id="top" onClick={()=>setOpen(false)}>
       <section className="hero">
-        <div className="photos" aria-hidden="true"><div className="store"/><div className="shop"/></div>
+        <div className="photos" aria-hidden="true"></div>
         <div className="eyebrow">{t.city}</div>
         <h1>{t.title}<br/><i>{t.second}</i></h1>
         <p>{t.lead}</p>
@@ -76,16 +105,28 @@ function App(){
         <h2>{t.nav[0]}</h2>
         <p>{t.choose}</p>
         <div className="grid md:grid-cols-3 gap-7 mt-9">
-          {t.categories.slice(0,3).map((name,i)=><a key={name} href={wa(t.request+name+'»?')}>
-            <div className="overflow-hidden"><div className={["picture skin","picture makeup","picture gift"][i]}/></div>
-            <h3 className="flex justify-between items-center mt-3">{name}<Icon/></h3>
+          {[t.categories[0],t.categories[1],t.categories[3]].map((name,i)=><a key={name} href={wa(t.request+name+'»?')}>
+            <div className="overflow-hidden"><div className={["picture skin","picture makeup","picture scent"][i]}/></div>
+            <h3 className="flex justify-between items-center mt-3">{name}<Icon/></h3><p className="mt-3 text-left">{x.descriptions[i]}</p>
           </a>)}
         </div>
-        <a className="inline-flex gap-3 items-center mt-8 underline underline-offset-4" href={wa(t.request+t.categories[3]+'»?')}><Icon type="wa"/>{t.categories[3]}<Icon/></a>
+      </section>
+      <section id="gifts" className="grid md:grid-cols-2 items-center gap-9">
+        <div className="gift" role="img" aria-label="VOIS"/>
+        <div><div className="eyebrow">{t.categories[2]}</div><h2>{x.gift}</h2><p>{x.note}</p>
+        <div className="actions flex"><a href={wa(x.message)}><Icon type="wa"/>{x.action}</a></div></div>
       </section>
       <section id="about" className="grid md:grid-cols-2 gap-5">
-        <div><div className="eyebrow">{t.nav[1]}</div><h2>Belfection</h2></div>
-        <div><p>{t.about}</p><p className="mt-4">{t.pay}</p></div>
+        <div><div className="eyebrow">{t.nav[1]}</div><h2>Belfection</h2><div className="showroom"><div className="store"/><div className="shop"/></div></div>
+        <div><p>{t.about}</p><p className="mt-4">{t.pay}</p>
+        <div className="eyebrow mt-8">{x.brands}</div>
+        <div className="brands">Needly · Parnell · KUNDAL · VOIS · Pupa · ANET · Ariul · Vely Vely</div></div>
+      </section>
+      <section id="faq" className="grid md:grid-cols-[2fr_3fr] gap-8">
+        <h2>{x.faq}</h2>
+        <div>{x.items.map(([q,a],i)=><details key={q}><summary>{q}</summary><p>{a}</p>
+          {i===1 && <a className="underline inline-flex gap-2 mb-5" href="https://alifshop.tj/shops/belfection?cityId=1&activeTab=products">Belfection · Alif Shop <Icon/></a>}
+        </details>)}</div>
       </section>
       <section id="contacts" className="grid md:grid-cols-2 gap-8">
         <div><h2>{t.contact}</h2><p>{t.address} · City Mall</p>
@@ -96,3 +137,5 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')).render(<App />)
+
+

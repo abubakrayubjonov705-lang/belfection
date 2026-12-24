@@ -28,10 +28,24 @@ h2,.phone{font-size:clamp(44px,4.4vw,90px);margin-bottom:18px}
 .phone{font-size:clamp(34px,3.5vw,72px)}
 h3{font-size:clamp(27px,2.5vw,48px)}
 #collection{text-align:center}
-.picture{aspect-ratio:2.65;background-size:cover;transition:transform .6s}
-.skin{background-image:url('/skin.jpg');background-position:center 74%}
-.makeup{background-image:url('/makeup.jpg');background-position:center 52%}
-.gift{background-image:url('/gift.jpg');background-position:center 70.7%}
+.picture{aspect-ratio:1.1;background-position:center;background-size:cover;transition:transform .6s}
+.skin{background-image:url('/care.jpg')}
+.makeup{background-image:url('/colors.jpg')}
+.scent{background-image:url('/perfume.jpg')}
+.gift{background:url('/gift.jpg') center 70.7%/cover;aspect-ratio:2.65}
+.photos{background:url('/serum.jpg') center 51%/cover}
+#collection a p{font-size:16px}
+#gifts{background:#f4e6d9}
+#gifts h2{margin-top:16px}
+.showroom{position:relative;height:clamp(260px,29vw,450px);max-width:490px;margin-right:4vw}
+.brands{font:500 clamp(25px,2.5vw,44px)/1.45 var(--serif);margin-top:15px}
+section#about{background:#fffcf8;align-items:center}
+section#faq{background:#f9efe6}
+details{border-bottom:1px solid #cdb9aa}
+summary{cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+details p{margin-bottom:20px}
 a:hover .picture{transform:scale(1.045)}
 #about{background:#f6e9db}
 #about h2{margin-top:22px}
@@ -53,3 +67,5 @@ h1{font-size:12.6vw;margin:20px 0}
 section[id]{padding-block:50px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
